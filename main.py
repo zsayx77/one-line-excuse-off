@@ -22,14 +22,23 @@ EXCUSE = (
     "It had a schedule and I had respect."
 )
 
+MAX_CHARS = 180
+
 
 def main() -> None:
-    assert 1 <= len(EXCUSE) <= 180, "excuse must be 1-180 characters"
+    assert 1 <= len(EXCUSE) <= MAX_CHARS, "excuse must be 1-180 characters"
     assert "\n" not in EXCUSE, "excuse must be a single line"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(EXCUSE)
+    # Read back and verify what the judge will actually see: one line,
+    # 1-180 characters, no trailing newline smuggled in.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    assert written == EXCUSE, "entry.txt does not match the excuse"
+    assert 1 <= len(written) <= MAX_CHARS
 
 
 if __name__ == "__main__":
